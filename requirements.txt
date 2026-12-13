@@ -1,0 +1,6 @@
+# CryptoPulse — Python dependencies
+# Pinned to exact versions for reproducibility.
+
+# Phase 1: Ingestion
+websockets==17.4
+python-dotenv==1.2.4

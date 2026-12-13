@@ -21,7 +21,7 @@ Coinbase WebSocket → Python Bridge → Kafka → Spark Structured Streaming
 
 ## Progress
 
-- [x] Phase 0 — Project setup
+- [✓] Phase 0 — Project setup
 - [ ] Phase 1 — Ingestion (WebSocket bridge)
 - [ ] Phase 2 — Kafka
 - [ ] Phase 3 — Spark Bronze/Silver
@@ -43,3 +43,19 @@ copy .env.example .env
 ```
 
 Then review `.env` and adjust the values if needed.
+## Running the ingestion bridge
+
+```bash
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements-dev.txt
+python ingestion/coinbase_bridge.py
+```
+
+Rejected messages are saved to `data/dlq/rejected.jsonl`.
+
+## Running the tests
+
+```bash
+pytest -v
+```
